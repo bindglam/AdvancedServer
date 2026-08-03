@@ -4,14 +4,11 @@ import com.mojang.brigadier.Command
 import com.mojang.brigadier.arguments.StringArgumentType
 import io.github.bindglam.server.AdvancedServer
 import io.github.bindglam.server.command.CommandList
-import io.github.bindglam.server.compatibility.setPlaceholders
+import io.github.bindglam.server.compatibility.placeholderapi.setPlaceholders
 import io.papermc.paper.command.brigadier.Commands
-import io.papermc.paper.command.brigadier.argument.ArgumentTypes
 import net.kyori.adventure.bossbar.BossBar
 import net.kyori.adventure.key.Key
 import net.kyori.adventure.sound.Sound
-import net.kyori.adventure.text.Component
-import net.kyori.adventure.text.TextReplacementConfig
 import net.kyori.adventure.text.minimessage.MiniMessage
 import org.bukkit.Bukkit
 import org.bukkit.configuration.ConfigurationSection

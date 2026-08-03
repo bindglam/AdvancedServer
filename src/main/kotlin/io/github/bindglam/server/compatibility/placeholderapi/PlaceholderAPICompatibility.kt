@@ -1,6 +1,7 @@
-package io.github.bindglam.server.compatibility
+package io.github.bindglam.server.compatibility.placeholderapi
 
 import io.github.bindglam.server.AdvancedServer
+import io.github.bindglam.server.compatibility.Compatibility
 import io.github.bindglam.server.manager.CompatibilityManager
 import me.clip.placeholderapi.PlaceholderAPI
 import org.bukkit.entity.Player

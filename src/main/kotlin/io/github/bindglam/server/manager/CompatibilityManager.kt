@@ -3,7 +3,7 @@ package io.github.bindglam.server.manager
 import io.github.bindglam.server.AdvancedServer
 import io.github.bindglam.server.command.CommandList
 import io.github.bindglam.server.compatibility.Compatibility
-import io.github.bindglam.server.compatibility.PlaceholderAPICompatibility
+import io.github.bindglam.server.compatibility.placeholderapi.PlaceholderAPICompatibility
 import org.bukkit.Bukkit
 
 object CompatibilityManager : Managerial {

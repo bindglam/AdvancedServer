@@ -116,7 +116,7 @@ class ShutdownModule : Module, Listener {
         logger.warning("The server is scheduled to shut down in $time seconds.")
 
         ModuleManager.getModule(AnnouncementModule::class.java)
-            ?.announce(MiniMessage.miniMessage().deserialize(messageAnnounceScheduled.replace("{time}", time.toString()).setPlaceholders(null)))
+            ?.announce(messageAnnounceScheduled.replace("{time}", time.toString()))
 
         Bukkit.getOnlinePlayers().forEach { player ->
             player.showTitle(Title.title(
@@ -150,7 +150,7 @@ class ShutdownModule : Module, Listener {
         shutdownTask?.cancel()
 
         ModuleManager.getModule(AnnouncementModule::class.java)
-            ?.announce(MiniMessage.miniMessage().deserialize(messageAnnounceCancelled.setPlaceholders(null)))
+            ?.announce(messageAnnounceCancelled)
 
         Bukkit.getOnlinePlayers().forEach { player ->
             player.showTitle(Title.title(

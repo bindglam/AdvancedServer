@@ -2,7 +2,7 @@ announcement:
   enabled: true
   template: |
     
-    <white>[ <light_purple><bold>공지 <reset><white>] <reset>{message}
+    <white>[ <light_purple><bold>공지 <reset><white>] <reset><white>{message}
     
   alarm-sound:
     key: minecraft:block.note_block.bell
@@ -10,7 +10,7 @@ announcement:
     pitch: 1.2
   bossbar:
     enabled: true
-    title-template: <white>[ <light_purple><bold>공지 <reset><white>] <reset>{message}
+    title-template: <white>[ <light_purple><bold>공지 <reset><white>] <reset><white>{message}<reset><gray>...
     color: PINK
     overlay: NOTCHED_10
     duration: 10.0

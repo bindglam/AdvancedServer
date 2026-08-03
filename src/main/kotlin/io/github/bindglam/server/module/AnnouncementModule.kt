@@ -1,6 +1,7 @@
 package io.github.bindglam.server.module
 
 import com.mojang.brigadier.Command
+import com.mojang.brigadier.arguments.StringArgumentType
 import io.github.bindglam.server.AdvancedServer
 import io.github.bindglam.server.command.CommandList
 import io.github.bindglam.server.compatibility.setPlaceholders
@@ -45,9 +46,10 @@ class AnnouncementModule : Module {
         loadConfig(config)
 
         commands.addCommand(Commands.literal("announce")
-            .then(Commands.argument("message", ArgumentTypes.component())
+            .then(Commands.argument("message", StringArgumentType.greedyString())
                 .executes { ctx ->
-                    val message = ctx.getArgument("message", Component::class.java)
+                    val message = ctx.getArgument("message", String::class.java)
+                        .replace("\\n", "\n")
 
                     announce(message)
 
@@ -64,21 +66,19 @@ class AnnouncementModule : Module {
         loadConfig(config)
     }
 
-    fun announce(message: Component) {
+    fun announce(message: String) {
         if(bossBarEnabled)
             AnnounceBar(message)
 
-        Bukkit.broadcast(MiniMessage.miniMessage().deserialize(template.setPlaceholders(null))
-            .replaceText(TextReplacementConfig.builder().matchLiteral("{message}").replacement(message).build()))
+        Bukkit.broadcast(MiniMessage.miniMessage().deserialize(template.replace("{message}", message).setPlaceholders(null)))
         Bukkit.getOnlinePlayers().forEach { player ->
             player.playSound(Sound.sound(alarmSoundKey, Sound.Source.MASTER, alarmSoundVolume, alarmSoundPitch))
         }
     }
 
-    private inner class AnnounceBar(message: Component) {
+    private inner class AnnounceBar(message: String) {
         private val bossBar = BossBar.bossBar(
-            MiniMessage.miniMessage().deserialize(bossBarTitleTemplate.setPlaceholders(null))
-                .replaceText(TextReplacementConfig.builder().matchLiteral("{message}").replacement(message).build()),
+            MiniMessage.miniMessage().deserialize(bossBarTitleTemplate.replace("{message}", message.split('\n').first()).setPlaceholders(null)),
             BossBar.MAX_PROGRESS, bossBarColor, bossBarOverlay
         )
 

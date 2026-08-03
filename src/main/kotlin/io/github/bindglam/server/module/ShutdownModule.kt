@@ -51,6 +51,7 @@ class ShutdownModule : Module, Listener {
         Bukkit.getPluginManager().registerEvents(this, plugin)
 
         commands.addCommand(Commands.literal("shutdown")
+            .requires { source -> source.sender.hasPermission("advancedserver.admin") }
             .then(Commands.argument("time", IntegerArgumentType.integer(1))
                 .executes { ctx ->
                     val time = IntegerArgumentType.getInteger(ctx, "time")

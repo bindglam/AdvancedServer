@@ -46,6 +46,7 @@ class AnnouncementModule : Module {
         loadConfig(config)
 
         commands.addCommand(Commands.literal("announce")
+            .requires { source -> source.sender.hasPermission("advancedserver.admin") }
             .then(Commands.argument("message", StringArgumentType.greedyString())
                 .executes { ctx ->
                     val message = ctx.getArgument("message", String::class.java)

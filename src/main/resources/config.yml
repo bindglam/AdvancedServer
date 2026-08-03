@@ -8,6 +8,12 @@ announcement:
     key: minecraft:block.note_block.bell
     volume: 1.0
     pitch: 1.2
+  bossbar:
+    enabled: true
+    title-template: <white>[ <light_purple><bold>공지 <reset><white>] <reset>{message}
+    color: PINK
+    overlay: NOTCHED_10
+    duration: 10.0
 
 shutdown:
   enabled: true

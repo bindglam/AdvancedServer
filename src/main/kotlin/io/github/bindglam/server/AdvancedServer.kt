@@ -1,11 +1,14 @@
 package io.github.bindglam.server
 
 import com.mojang.brigadier.Command
+import io.github.bindglam.database.SQLDatabase
+import io.github.bindglam.database.SQLiteDatabase
 import io.github.bindglam.server.command.CommandList
 import io.github.bindglam.server.manager.ModuleManager
 import io.papermc.paper.command.brigadier.Commands
 import net.kyori.adventure.text.Component
 import org.bukkit.plugin.java.JavaPlugin
+import java.io.File
 
 class AdvancedServer : JavaPlugin() {
     companion object {
@@ -17,10 +20,17 @@ class AdvancedServer : JavaPlugin() {
 
     private val managers = listOf(ModuleManager)
 
+    private var _database: SQLDatabase? = null
+    val database: SQLDatabase
+        get() = _database ?: error("Database is not initialized!")
+
     override fun onEnable() {
         saveDefaultConfig()
 
         _instance = this
+
+        _database = SQLiteDatabase(File(dataFolder, "database.db"), true, 1000)
+            .also { it.start() }
 
         val commands = CommandList(this)
         registerCommands(commands)
@@ -30,6 +40,9 @@ class AdvancedServer : JavaPlugin() {
 
     override fun onDisable() {
         managers.forEach { manager -> manager.end(this) }
+
+        _database?.stop()
+        _database = null
 
         _instance = null
     }

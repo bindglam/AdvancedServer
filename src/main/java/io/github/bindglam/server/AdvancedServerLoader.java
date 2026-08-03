@@ -14,6 +14,7 @@ public final class AdvancedServerLoader implements PluginLoader {
     @Override
     public void classloader(@NotNull PluginClasspathBuilder classpathBuilder) {
         classpathBuilder.addLibrary(mavenCentral());
+        classpathBuilder.addLibrary(jitpack());
     }
 
     private ClassPathLibrary mavenCentral() {
@@ -22,6 +23,16 @@ public final class AdvancedServerLoader implements PluginLoader {
         resolver.addRepository(new RemoteRepository.Builder("central", "default", MavenLibraryResolver.MAVEN_CENTRAL_DEFAULT_MIRROR).build());
 
         resolver.addDependency(new Dependency(new DefaultArtifact("org.jetbrains.kotlin:kotlin-stdlib:2.4.20-Beta1"), null));
+
+        return resolver;
+    }
+
+    private ClassPathLibrary jitpack() {
+        var resolver = new MavenLibraryResolver();
+
+        resolver.addRepository(new RemoteRepository.Builder("jitpack", "default", "https://jitpack.io").build());
+
+        resolver.addDependency(new Dependency(new DefaultArtifact("com.github.bindglam.DatabaseLib:DatabaseLib:2.1.1"), null));
 
         return resolver;
     }

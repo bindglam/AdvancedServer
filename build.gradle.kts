@@ -21,7 +21,7 @@ repositories {
 }
 
 dependencies {
-    compileOnly("io.papermc.paper:paper-api:26.2.build.+")
+    compileOnly("io.papermc.paper:paper-api:26.1.2.build.+")
     compileOnly("me.clip:placeholderapi:2.12.3")
     compileOnly("com.github.bindglam.DatabaseLib:DatabaseLib:2.1.1")
 
@@ -40,7 +40,7 @@ paperPluginYaml {
     main = "$group.AdvancedServer"
     loader = "$group.AdvancedServerLoader"
     authors.add("bindglam")
-    apiVersion = "26.2"
+    apiVersion = "26.1"
     dependencies {
         server(name = "PlaceholderAPI", load = PaperPluginYaml.Load.BEFORE, required = false, joinClasspath = true)
     }

@@ -50,6 +50,10 @@ paperPluginYaml {
 tasks {
     runServer {
         minecraftVersion("26.1.2")
+
+        downloadPlugins {
+            modrinth("placeholderapi", "2.12.3")
+        }
     }
 
     jar {

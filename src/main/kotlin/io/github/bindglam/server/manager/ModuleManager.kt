@@ -7,7 +7,7 @@ import org.bukkit.configuration.ConfigurationSection
 import java.io.File
 
 object ModuleManager : Managerial {
-    private val modules = listOf(AnnouncementModule(), ShutdownModule())
+    private val modules = listOf(AnnouncementModule(), ShutdownModule(), BanModule())
     private val enabledModules = arrayListOf<Module>()
 
     override fun start(plugin: AdvancedServer, commands: CommandList) {

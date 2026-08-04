@@ -31,3 +31,11 @@ shutdown:
       cancelled: <white>서버 점검이 취소되었습니다.
     kick: <white>서버 점검 중입니다. 잠시 후, 다시 접속해주세요.
 
+ban:
+  enabled: true
+  message-template: |
+    <dark_red><bold>서버에서 차단당하셨습니다.
+    
+    <red>사유: <reset><white>{reason}
+    
+    <red><bold>해제 날짜: <reset><white>{expire_at}

@@ -22,7 +22,7 @@ shutdown:  # 예약 중지 시스템
     scheduled:  # 예약
       title: <yellow>{time}초 뒤, 서버 점검이 진행됩니다.
       subtitle: <gray>점검 중에는 서버 플레이가 불가능합니다.
-    cancel:  # 취소
+    cancelled:  # 취소
       title: <green>서버 점검이 취소되었습니다.
       subtitle: <gray>불편을 드려 죄송합니다.
   message:

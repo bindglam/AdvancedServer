@@ -3,12 +3,15 @@ import xyz.jpenilla.resourcefactory.paper.PaperPluginYaml
 plugins {
     java
     kotlin("jvm") version "2.4.10"
+    id("com.gradleup.shadow") version "9.6.1"
     id("xyz.jpenilla.resource-factory-paper-convention") version "1.3.1"
     id("xyz.jpenilla.run-paper") version "3.0.2"
 }
 
 group = "io.github.bindglam.server"
 version = "1.0-SNAPSHOT"
+
+val groupString = group.toString()
 
 repositories {
     mavenCentral()
@@ -21,6 +24,8 @@ dependencies {
     compileOnly("io.papermc.paper:paper-api:26.2.build.+")
     compileOnly("me.clip:placeholderapi:2.12.3")
     compileOnly("com.github.bindglam.DatabaseLib:DatabaseLib:2.1.1")
+
+    implementation("org.bstats:bstats-bukkit:3.1.0")
 }
 
 java {
@@ -44,5 +49,23 @@ paperPluginYaml {
 tasks {
     runServer {
         minecraftVersion("26.1.2")
+    }
+
+    jar {
+        finalizedBy(shadowJar)
+    }
+
+    shadowJar {
+        archiveClassifier = ""
+
+        dependencies {
+            exclude(dependency("org.jetbrains:annotations"))
+            exclude(dependency("org.jetbrains.kotlin:kotlin-stdlib"))
+        }
+
+        fun prefix(pattern: String) {
+            relocate(pattern, "$groupString.shaded.$pattern")
+        }
+        prefix("org.bstats")
     }
 }

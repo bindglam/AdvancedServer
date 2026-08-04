@@ -6,6 +6,7 @@ import io.github.bindglam.database.SQLiteDatabase
 import io.github.bindglam.server.command.CommandList
 import io.github.bindglam.server.manager.ModuleManager
 import io.github.bindglam.server.util.BSTATS_PLUGIN_ID
+import io.github.bindglam.server.util.UpdateChecker
 import io.papermc.paper.command.brigadier.Commands
 import net.kyori.adventure.text.Component
 import org.bstats.bukkit.Metrics
@@ -42,6 +43,18 @@ class AdvancedServer : JavaPlugin() {
         commands.registerAll()
 
         metrics = Metrics(this, BSTATS_PLUGIN_ID)
+
+        fun checkUpdate() {
+            val checker = UpdateChecker("bindglam", pluginMeta.name)
+
+            if(checker.check(this.pluginMeta.version)) {
+                logger.info("A new version of AdvancedServer is available!")
+                logger.info("https://github.com/bindglam/AdvancedServer/releases")
+            } else {
+                logger.info("You are using the latest version of AdvancedServer!")
+            }
+        }
+        server.asyncScheduler.runNow(this) { _ -> checkUpdate() }
     }
 
     override fun onDisable() {

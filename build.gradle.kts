@@ -9,7 +9,7 @@ plugins {
 }
 
 group = "io.github.bindglam.server"
-version = "1.0-SNAPSHOT"
+version = "0.0.1"
 
 val groupString = group.toString()
 
@@ -24,6 +24,7 @@ dependencies {
     compileOnly("io.papermc.paper:paper-api:26.1.2.build.+")
     compileOnly("me.clip:placeholderapi:2.12.3")
     compileOnly("com.github.bindglam.DatabaseLib:DatabaseLib:2.1.1")
+    compileOnly("org.semver4j:semver4j:6.0.0")
 
     implementation("org.bstats:bstats-bukkit:3.1.0")
 }

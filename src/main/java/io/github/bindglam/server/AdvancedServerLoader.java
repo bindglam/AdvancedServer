@@ -23,6 +23,7 @@ public final class AdvancedServerLoader implements PluginLoader {
         resolver.addRepository(new RemoteRepository.Builder("central", "default", MavenLibraryResolver.MAVEN_CENTRAL_DEFAULT_MIRROR).build());
 
         resolver.addDependency(new Dependency(new DefaultArtifact("org.jetbrains.kotlin:kotlin-stdlib:2.4.10"), null));
+        resolver.addDependency(new Dependency(new DefaultArtifact("org.semver4j:semver4j:6.0.0"), null));
 
         return resolver;
     }

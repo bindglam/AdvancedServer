@@ -4,6 +4,7 @@ import com.mojang.brigadier.Command
 import io.github.bindglam.database.SQLDatabase
 import io.github.bindglam.database.SQLiteDatabase
 import io.github.bindglam.server.command.CommandList
+import io.github.bindglam.server.manager.CompatibilityManager
 import io.github.bindglam.server.manager.ModuleManager
 import io.github.bindglam.server.util.BSTATS_PLUGIN_ID
 import io.github.bindglam.server.util.UpdateChecker
@@ -21,7 +22,7 @@ class AdvancedServer : JavaPlugin() {
             get() = _instance ?: error("AdvancedServer instance is not ready!")
     }
 
-    private val managers = listOf(ModuleManager)
+    private val managers = listOf(ModuleManager, CompatibilityManager)
 
     private var _database: SQLDatabase? = null
     val database: SQLDatabase

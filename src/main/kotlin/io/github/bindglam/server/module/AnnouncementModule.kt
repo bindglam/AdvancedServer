@@ -5,6 +5,7 @@ import com.mojang.brigadier.arguments.StringArgumentType
 import io.github.bindglam.server.AdvancedServer
 import io.github.bindglam.server.command.CommandList
 import io.github.bindglam.server.compatibility.placeholderapi.setPlaceholders
+import io.github.bindglam.server.event.AnnounceEvent
 import io.papermc.paper.command.brigadier.Commands
 import net.kyori.adventure.bossbar.BossBar
 import net.kyori.adventure.key.Key
@@ -72,6 +73,8 @@ class AnnouncementModule : Module {
         Bukkit.getOnlinePlayers().forEach { player ->
             player.playSound(Sound.sound(alarmSoundKey, Sound.Source.MASTER, alarmSoundVolume, alarmSoundPitch))
         }
+
+        AnnounceEvent(message).callEvent()
     }
 
     private inner class AnnounceBar(message: String) {

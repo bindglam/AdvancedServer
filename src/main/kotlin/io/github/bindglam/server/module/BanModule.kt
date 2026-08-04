@@ -5,6 +5,8 @@ import com.mojang.brigadier.arguments.IntegerArgumentType
 import com.mojang.brigadier.arguments.StringArgumentType
 import io.github.bindglam.server.AdvancedServer
 import io.github.bindglam.server.command.CommandList
+import io.github.bindglam.server.event.PlayerBanEvent
+import io.github.bindglam.server.event.PlayerPardonEvent
 import io.github.bindglam.server.util.getResourceAsync
 import io.papermc.paper.command.brigadier.Commands
 import io.papermc.paper.command.brigadier.argument.ArgumentTypes
@@ -24,6 +26,7 @@ import java.sql.Timestamp
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 import java.util.UUID
+import java.util.concurrent.ConcurrentHashMap
 import kotlin.use
 
 class BanModule : Module, Listener {
@@ -35,7 +38,7 @@ class BanModule : Module, Listener {
 
     private var messageTemplate = ""
 
-    val bannedPlayers = hashMapOf<UUID, BannedPlayer>()
+    val bannedPlayers = ConcurrentHashMap<UUID, BannedPlayer>()
 
     private fun loadConfig(config: ConfigurationSection) {
         messageTemplate = config.getString("message-template")!!
@@ -143,6 +146,8 @@ class BanModule : Module, Listener {
                 stmt.executeUpdate()
             }
         }
+
+        PlayerBanEvent(playerUUID, reason, expireAt).callEvent()
     }
 
     fun pardon(playerUUID: UUID) {
@@ -155,6 +160,10 @@ class BanModule : Module, Listener {
                 stmt.setString(1, playerUUID.toString())
                 stmt.executeUpdate()
             }
+        }
+
+        Bukkit.getGlobalRegionScheduler().execute(AdvancedServer.instance) {
+            PlayerPardonEvent(playerUUID).callEvent()
         }
     }
 

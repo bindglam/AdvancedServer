@@ -5,6 +5,7 @@ import com.mojang.brigadier.arguments.IntegerArgumentType
 import io.github.bindglam.server.AdvancedServer
 import io.github.bindglam.server.command.CommandList
 import io.github.bindglam.server.compatibility.placeholderapi.setPlaceholders
+import io.github.bindglam.server.event.ShutdownScheduledEvent
 import io.github.bindglam.server.manager.ModuleManager
 import io.github.bindglam.server.util.logger
 import io.papermc.paper.command.brigadier.Commands
@@ -138,6 +139,8 @@ class ShutdownModule : Module, Listener {
 
             Bukkit.getServer().shutdown()
         }, time*20L)
+
+        ShutdownScheduledEvent(time).callEvent()
     }
 
     fun cancelShutdown() {

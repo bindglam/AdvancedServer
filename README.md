@@ -1,4 +1,4 @@
-<div style="text-align: center;">
+<div align="center">
 
 # 🛠️ AdvancedServer
 
@@ -40,7 +40,7 @@ Copyright © 2026 Woobeen Jeon
 
 ---
 
-<div style="text-align: center;">
+<div align="center">
 
 **⭐ 이 프로젝트가 마음에 드신다면 별을 눌러주세요!**
 

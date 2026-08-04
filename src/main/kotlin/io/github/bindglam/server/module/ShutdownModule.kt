@@ -14,13 +14,9 @@ import net.kyori.adventure.text.minimessage.MiniMessage
 import net.kyori.adventure.title.Title
 import org.bukkit.Bukkit
 import org.bukkit.configuration.ConfigurationSection
-import org.bukkit.event.EventHandler
-import org.bukkit.event.Listener
-import org.bukkit.event.player.PlayerCommandPreprocessEvent
-import org.bukkit.event.server.ServerCommandEvent
 import java.time.Duration
 
-class ShutdownModule : Module, Listener {
+class ShutdownModule : Module {
     override val name = "shutdown"
 
     private var defaultDelay = 60L
@@ -49,18 +45,16 @@ class ShutdownModule : Module, Listener {
     override fun start(plugin: AdvancedServer, config: ConfigurationSection, commands: CommandList) {
         loadConfig(config)
 
-        Bukkit.getPluginManager().registerEvents(this, plugin)
-
-        commands.addCommand(Commands.literal("shutdown")
+        commands.addCommand(Commands.literal("stop")
             .requires { source -> source.sender.hasPermission("advancedserver.admin") }
-            .then(Commands.argument("time", IntegerArgumentType.integer(1))
+            .then(Commands.argument("delay_seconds", IntegerArgumentType.integer(1))
                 .executes { ctx ->
-                    val time = IntegerArgumentType.getInteger(ctx, "time")
+                    val delaySeconds = IntegerArgumentType.getInteger(ctx, "delay_seconds")
 
                     if(shutdownScheduled)
                         cancelShutdown()
                     else
-                        shutdown(time.toLong())
+                        shutdown(delaySeconds.toLong())
 
                     return@executes Command.SINGLE_SUCCESS
                 })
@@ -83,47 +77,23 @@ class ShutdownModule : Module, Listener {
         loadConfig(config)
     }
 
-    @EventHandler
-    fun PlayerCommandPreprocessEvent.onStopCommand() {
-        if(message == "/stop" && player.hasPermission("advancedserver.admin")) {
-            isCancelled = true
-
-            if(shutdownScheduled)
-                cancelShutdown()
-            else
-                shutdown(defaultDelay)
-        }
-    }
-
-    @EventHandler
-    fun ServerCommandEvent.onStopCommand() {
-        if(command == "stop") {
-            isCancelled = true
-
-            if(shutdownScheduled)
-                cancelShutdown()
-            else
-                shutdown(defaultDelay)
-        }
-    }
-
-    fun shutdown(time: Long) {
+    fun shutdown(delaySeconds: Long) {
         if(shutdownScheduled)
             return
-        if(time <= 0)
+        if(delaySeconds <= 0)
             error("Time should be greater than zero")
 
         shutdownScheduled = true
 
-        logger.warning("The server is scheduled to shut down in $time seconds.")
+        logger.warning("The server is scheduled to shut down in $delaySeconds seconds.")
 
         ModuleManager.getModule(AnnouncementModule::class.java)
-            ?.announce(messageAnnounceScheduled.replace("{time}", time.toString()))
+            ?.announce(messageAnnounceScheduled.replace("{time}", delaySeconds.toString()))
 
         Bukkit.getOnlinePlayers().forEach { player ->
             player.showTitle(Title.title(
-                MiniMessage.miniMessage().deserialize(titleScheduledTitle.replace("{time}", time.toString()).setPlaceholders(player)),
-                MiniMessage.miniMessage().deserialize(titleScheduledSubtitle.replace("{time}", time.toString()).setPlaceholders(player)),
+                MiniMessage.miniMessage().deserialize(titleScheduledTitle.replace("{time}", delaySeconds.toString()).setPlaceholders(player)),
+                MiniMessage.miniMessage().deserialize(titleScheduledSubtitle.replace("{time}", delaySeconds.toString()).setPlaceholders(player)),
                 Title.Times.times(Duration.ofMillis(500), Duration.ofSeconds(5), Duration.ofMillis(500))
             ))
         }
@@ -138,9 +108,9 @@ class ShutdownModule : Module, Listener {
             }
 
             Bukkit.getServer().shutdown()
-        }, time*20L)
+        }, delaySeconds*20L)
 
-        ShutdownScheduledEvent(time).callEvent()
+        ShutdownScheduledEvent(delaySeconds).callEvent()
     }
 
     fun cancelShutdown() {
